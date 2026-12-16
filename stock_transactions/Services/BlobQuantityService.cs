@@ -80,7 +80,7 @@ public class BlobQuantityService(BlobServiceClient blobServiceClient) : IBlobQua
         var containerClient = blobServiceClient.GetBlobContainerClient(_containerName);
         var result = new QuantityAggregationResult();
 
-        var blobsobj = containerClient.GetBlobs().Where(b => b.Name.Contains(fileName, StringComparison.OrdinalIgnoreCase));//.GetBlobsAsync(cancellationToken: cancellationToken);
+        var blobsobj = containerClient.GetBlobs().Where(b => b.Name.StartsWith(fileName, StringComparison.OrdinalIgnoreCase));//.GetBlobsAsync(cancellationToken: cancellationToken);
 
         if (!blobsobj.Any())
         {
