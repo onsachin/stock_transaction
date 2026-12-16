@@ -1,0 +1,11 @@
+@stock_transactions_HostAddress = http://localhost:5167
+
+GET {{stock_transactions_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{stock_transactions_HostAddress}}/blobs
+Accept: application/json
+
+###

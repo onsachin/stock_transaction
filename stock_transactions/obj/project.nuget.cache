@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "dgSpecHash": "auJEohZabQI=",
+  "success": true,
+  "projectFilePath": "/Users/sachinpatel/Desktop/Workspace/stock_transaction/stock_transactions/stock_transactions.csproj",
+  "expectedPackageFiles": [
+    "/Users/sachinpatel/.nuget/packages/apache.arrow/22.1.0/apache.arrow.22.1.0.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/azure.core/1.60.0/azure.core.1.60.0.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/azure.identity/1.21.0/azure.identity.1.21.0.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/azure.resourcemanager/1.14.0/azure.resourcemanager.1.14.0.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/azure.storage.blobs/12.30.2/azure.storage.blobs.12.30.2.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/azure.storage.common/12.29.1/azure.storage.common.12.29.1.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/microsoft.aspnetcore.openapi/11.0.0/microsoft.aspnetcore.openapi.11.0.0.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/microsoft.bcl.asyncinterfaces/10.0.9/microsoft.bcl.asyncinterfaces.10.0.9.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/microsoft.identity.client/4.84.2/microsoft.identity.client.4.84.2.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/microsoft.identity.client.extensions.msal/4.84.2/microsoft.identity.client.extensions.msal.4.84.2.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/microsoft.identitymodel.abstractions/8.14.0/microsoft.identitymodel.abstractions.8.14.0.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/microsoft.openapi/3.11.0/microsoft.openapi.3.11.0.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/system.clientmodel/1.14.0/system.clientmodel.1.14.0.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/system.io.hashing/10.0.9/system.io.hashing.10.0.9.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/system.memory.data/10.0.9/system.memory.data.10.0.9.nupkg.sha512",
+    "/Users/sachinpatel/.nuget/packages/system.security.cryptography.protecteddata/4.5.0/system.security.cryptography.protecteddata.4.5.0.nupkg.sha512"
+  ],
+  "logs": []
+}
