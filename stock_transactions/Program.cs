@@ -56,14 +56,14 @@ app.MapGet("/quantity", async (IBlobQuantityService blobQuantityService, Cancell
 .WithName("GetQuantity");
 
 
-app.MapGet("/quantitybydate", async (IBlobQuantityService blobQuantityService, DateOnly date, CancellationToken cancellationToken) =>
+app.MapGet("/quantitybydate", async (IBlobQuantityService blobQuantityService, DateOnly date, string fileName, CancellationToken cancellationToken) =>
 {
     if (date == default(DateOnly))
     {
         return Results.BadRequest("Date parameter is required.");
     }
-    
-    var result = await blobQuantityService.AggregateQuantitiesAsync(date, cancellationToken);
+
+    var result = await blobQuantityService.AggregateQuantitiesAsync(date, fileName, cancellationToken);
     int totalQty = result.FileResults.Sum(r => r?.Quantity ?? 0);
     return Results.Ok(new { TotalQuantity = totalQty });
 })

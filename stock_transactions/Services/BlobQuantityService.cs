@@ -4,12 +4,12 @@ using Azure.Storage.Blobs;
 public interface IBlobQuantityService
 {
     Task<QuantityAggregationResult> AggregateQuantitiesAsync(CancellationToken cancellationToken = default);
-    Task<QuantityAggregationResult> AggregateQuantitiesAsync(DateOnly date, CancellationToken cancellationToken = default);
+    Task<QuantityAggregationResult> AggregateQuantitiesAsync(DateOnly date, string? filename, CancellationToken cancellationToken = default);
 }
 
-public class BlobQuantityService (BlobServiceClient blobServiceClient) : IBlobQuantityService
+public class BlobQuantityService(BlobServiceClient blobServiceClient) : IBlobQuantityService
 {
-    private  string _containerName="demo-1";
+    private string _containerName = "demo-1";
 
     private static readonly JsonSerializerOptions jsonOptions = new JsonSerializerOptions
     {
@@ -25,7 +25,7 @@ public class BlobQuantityService (BlobServiceClient blobServiceClient) : IBlobQu
 
         await foreach (var blobItem in containerClient.GetBlobsAsync(cancellationToken: cancellationToken))
         {
-            if(!blobItem.Name.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+            if (!blobItem.Name.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
             {
                 continue; // Skip non-JSON files
             }
@@ -34,15 +34,15 @@ public class BlobQuantityService (BlobServiceClient blobServiceClient) : IBlobQu
             try
             {
                 var blobClient = containerClient.GetBlobClient(blobItem.Name);
-                 var downloadResponse = await blobClient.DownloadContentAsync(cancellationToken);
-                 var content = downloadResponse.Value.Content.ToString();
-               
-               await using var downloadStream = await blobClient.OpenReadAsync(cancellationToken: cancellationToken);
+                var downloadResponse = await blobClient.DownloadContentAsync(cancellationToken);
+                var content = downloadResponse.Value.Content.ToString();
+
+                await using var downloadStream = await blobClient.OpenReadAsync(cancellationToken: cancellationToken);
                 var records = await JsonSerializer.DeserializeAsync<List<BlobQuantityRecord>>(
                     downloadStream,
                     jsonOptions, cancellationToken);
 
-                
+
 
 
                 if (records == null || records.Count == 0)
@@ -51,17 +51,17 @@ public class BlobQuantityService (BlobServiceClient blobServiceClient) : IBlobQu
                     continue; // Skip empty files
                 }
 
-               result.FileResults.Add(new BlobQuantityResult
+                result.FileResults.Add(new BlobQuantityResult
                 {
                     FileName = blobItem.Name,
                     Quantity = records.Sum(r => r.Quantity)
                 });
 
                 result.TotalQuantity += records.Sum(r => r.Quantity);
-                result.ProcessedFiles++;        
+                result.ProcessedFiles++;
 
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 // Log the error and continue processing other files
                 Console.WriteLine($"Error processing blob {blobItem.Name}: {ex.Message}");
@@ -75,14 +75,21 @@ public class BlobQuantityService (BlobServiceClient blobServiceClient) : IBlobQu
         return result;
     }
 
-    public async Task<QuantityAggregationResult> AggregateQuantitiesAsync(DateOnly date, CancellationToken cancellationToken = default)
+    public async Task<QuantityAggregationResult> AggregateQuantitiesAsync(DateOnly date, string? fileName, CancellationToken cancellationToken = default)
     {
         var containerClient = blobServiceClient.GetBlobContainerClient(_containerName);
         var result = new QuantityAggregationResult();
 
-        await foreach (var blobItem in containerClient.GetBlobsAsync(cancellationToken: cancellationToken))
+        var blobsobj = containerClient.GetBlobs().Where(b => b.Name.Contains(fileName, StringComparison.OrdinalIgnoreCase));//.GetBlobsAsync(cancellationToken: cancellationToken);
+
+        if (!blobsobj.Any())
         {
-            if(!blobItem.Name.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+            return result; // Return empty result if no blobs match the filename filter
+        }
+
+        foreach (var blobItem in blobsobj)
+        {
+            if (!blobItem.Name.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
             {
                 continue; // Skip non-JSON files
             }
@@ -91,10 +98,10 @@ public class BlobQuantityService (BlobServiceClient blobServiceClient) : IBlobQu
             try
             {
                 var blobClient = containerClient.GetBlobClient(blobItem.Name);
-                 var downloadResponse = await blobClient.DownloadContentAsync(cancellationToken);
-                 var content = downloadResponse.Value.Content.ToString();
-               
-               await using var downloadStream = await blobClient.OpenReadAsync(cancellationToken: cancellationToken);
+                var downloadResponse = await blobClient.DownloadContentAsync(cancellationToken);
+                var content = downloadResponse.Value.Content.ToString();
+
+                await using var downloadStream = await blobClient.OpenReadAsync(cancellationToken: cancellationToken);
                 var records = await JsonSerializer.DeserializeAsync<List<BlobQuantityRecord>>(
                     downloadStream,
                     jsonOptions, cancellationToken);
@@ -113,17 +120,17 @@ public class BlobQuantityService (BlobServiceClient blobServiceClient) : IBlobQu
                     continue; // Skip files with no matching records
                 }
 
-               result.FileResults.Add(new BlobQuantityResult
+                result.FileResults.Add(new BlobQuantityResult
                 {
                     FileName = blobItem.Name,
                     Quantity = filteredRecords.Sum(r => r.Quantity)
                 });
 
                 result.TotalQuantity += filteredRecords.Sum(r => r.Quantity);
-                result.ProcessedFiles++;        
+                result.ProcessedFiles++;
 
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 // Log the error and continue processing other files
                 Console.WriteLine($"Error processing blob {blobItem.Name}: {ex.Message}");

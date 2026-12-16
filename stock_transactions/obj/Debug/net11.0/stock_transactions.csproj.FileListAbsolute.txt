@@ -59,3 +59,4 @@
 /Users/sachinpatel/Desktop/Workspace/stock_transaction/stock_transactions/bin/Debug/net11.0/Azure.Storage.Common.dll
 /Users/sachinpatel/Desktop/Workspace/stock_transaction/stock_transactions/bin/Debug/net11.0/System.IO.Hashing.dll
 /Users/sachinpatel/Desktop/Workspace/stock_transaction/stock_transactions/bin/Debug/net11.0/Azure.ResourceManager.dll
+/Users/sachinpatel/Desktop/Workspace/stock_transaction/stock_transactions/obj/Debug/net11.0/stock_transactions.sourcelink.json

@@ -1,0 +1,101 @@
+[
+  {
+    "transactionId": "TXN0021",
+    "stockSymbol": "AAPL",
+    "productName": "Apple Inc.",
+    "transactionType": "BUY",
+    "quantity": 5,
+    "pricePerShare": 185.25,
+    "transactionDate": "2026-09-01"
+  },
+   {
+    "transactionId": "TXN00210",
+    "stockSymbol": "AAPL",
+    "productName": "Apple Inc.",
+    "transactionType": "BUY",
+    "quantity": 15,
+    "pricePerShare": 185.25,
+    "transactionDate": "2026-09-01"
+  },
+  {
+    "transactionId": "TXN0022",
+    "stockSymbol": "MSFT",
+    "productName": "Microsoft Corporation",
+    "transactionType": "BUY",
+    "quantity": 3,
+    "pricePerShare": 425.80,
+    "transactionDate": "2026-09-02"
+  },
+  {
+    "transactionId": "TXN0023",
+    "stockSymbol": "GOOGL",
+    "productName": "Alphabet Inc.",
+    "transactionType": "SELL",
+    "quantity": -15,
+    "pricePerShare": 172.45,
+    "transactionDate": "2026-09-03"
+  },
+  {
+    "transactionId": "TXN0024",
+    "stockSymbol": "AMZN",
+    "productName": "Amazon.com Inc.",
+    "transactionType": "BUY",
+    "quantity": 25,
+    "pricePerShare": 198.60,
+    "transactionDate": "2026-09-04"
+  },
+  {
+    "transactionId": "TXN0025",
+    "stockSymbol": "TSLA",
+    "productName": "Tesla Inc.",
+    "transactionType": "SELL",
+    "quantity": -10,
+    "pricePerShare": 312.75,
+    "transactionDate": "2026-09-05"
+  },
+  {
+    "transactionId": "TXN0026",
+    "stockSymbol": "NVDA",
+    "productName": "NVIDIA Corporation",
+    "transactionType": "BUY",
+    "quantity": 40,
+    "pricePerShare": 145.90,
+    "transactionDate": "2026-09-06"
+  },
+  {
+    "transactionId": "TXN0027",
+    "stockSymbol": "META",
+    "productName": "Meta Platforms Inc.",
+    "transactionType": "BUY",
+    "quantity": 20,
+    "pricePerShare": 510.30,
+    "transactionDate": "2026-09-07"
+  },
+  {
+    "transactionId": "TXN0028",
+    "stockSymbol": "NFLX",
+    "productName": "Netflix Inc.",
+    "transactionType": "SELL",
+    "quantity": 2,
+    "pricePerShare": 685.40,
+    "transactionDate": "2026-09-08"
+  },
+  {
+    "transactionId": "TXN0029",
+    "stockSymbol": "AMD",
+    "productName": "Advanced Micro Devices Inc.",
+    "transactionType": "BUY",
+    "quantity": 6,
+    "pricePerShare": 158.20,
+    "transactionDate": "2026-09-09"
+  },
+  {
+    "transactionId": "TXN0030",
+    "stockSymbol": "INTC",
+    "productName": "Intel Corporation",
+    "transactionType": "SELL",
+    "quantity": 35,
+    "pricePerShare": 42.15,
+    "transactionDate": "2026-09-10"
+  }
+]
